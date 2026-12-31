@@ -18,8 +18,16 @@ def save_bills(bills):
 
 def add_bill(bills):
 	name = input("Bill name: ")
-	amount = float(input("amount: "))
-	due_day = int(input("Due day (1-31): "))
+	try:
+		amount = float(input("amount: "))
+	except ValueError:
+		print("amount must be a number, like 650 or 85.50")
+		return
+	try:
+		due_day = int(input("Due day (1-31): "))
+	except ValueError:
+		print("Due day must be a whole number")
+		return	
 	category = input ("category: ")
 	bills.append ({
 		"name": name,
